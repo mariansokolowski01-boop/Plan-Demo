@@ -4,7 +4,6 @@ import { OrderData } from "./types";
 import { getSheetData } from "./lib/sheets";
 import { processOrders } from "./lib/dataProcessing";
 import { OrdersTable } from "./components/OrdersTable";
-import { PortalsSection } from "./components/PortalsSection";
 
 const PLAN_SHEET_ID = "1f2-asu4IPQRaHsTB0vTff14_i2pHWK8Z";
 const RBH_SHEET_ID = "1tt3w3K0TIntDXfhi8l6ZPFzdW8G6bj6cOjMXo5mcQK4";
@@ -46,7 +45,7 @@ function App() {
               company: "Stal-Tech",
               description: "Inwestycja Hala",
               weightT: parseFloat(weightStr) || 0,
-              status: "Produkcja",
+              status: "Zakończone",
               totalRbh: parseFloat(rbhStr) || 0,
               deadlineStr: "",
               daysLeft: null,
@@ -94,14 +93,14 @@ function App() {
   const activeOrders = mainOrders.filter(
     (o) => o.status.toLowerCase() !== "zakończone",
   );
-  if (dashboardHala) {
-    activeOrders.push(dashboardHala);
-  }
 
   // Zakładka 'Zakończone'
   const completedOrdersList = mainOrders.filter(
     (o) => o.status.toLowerCase() === "zakończone",
   );
+  if (dashboardHala) {
+    completedOrdersList.push(dashboardHala);
+  }
 
   // Obliczamy łączną wagę dla każdej firmy dla W Toku
   const companyWeights = new Map<string, number>();

@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Prace w Toku, live",
+  "description": "System monitorowania zleceń produkcyjnych i raportu RBH dla Stal-Tech.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
